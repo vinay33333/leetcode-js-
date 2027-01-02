@@ -3,24 +3,21 @@
  * @return {number}
  */
 var secondHighest = function(s) {
-    let first=-Infinity;
+    let f=-Infinity;
     let sec=-Infinity;
-    let n=s.length;
-    for(let i=0;i<n;i++){
-        let res_no=Number(s[i])
-        if(Number.isInteger(res_no) && s[i]>='0' &&s[i]<='9'){
-            if(first < res_no){
-                sec=first;
-                first=res_no;
-                continue
-
+    for(let i=0;i<s.length;i++){
+        let res=Number(s[i]);
+        if(Number.isInteger(res) && s[i] >="0" &&s[i]<="9"){
+            if(f < res) {
+                sec=f;
+                f=res;
             }
-            
-            if(sec < res_no && first!==res_no){
-                sec=res_no;
+            if(sec < res && res!==f){
+                sec=res;
             }
         }
     }
-    if(sec===-Infinity) return -1;
-    else return sec;
+    if(sec===-Infinity){
+        return -1;
+    }else return sec;
 };
